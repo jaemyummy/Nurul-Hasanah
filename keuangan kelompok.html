@@ -159,105 +159,104 @@
 </head>
 
 <body>
-  <div class="page">
+ <!-- ================= BUKU KAS ================= -->
+<div id="buku-kas" class="tab-content active">
 
-    <header class="header">
-      <h1>Kas Kelompok</h1>
-      <p>Simpan Pinjam Kelompok &bull; Iuran Kelompok &bull; Rekap Kas</p>
-    </header>
+  <section class="section">
+    <h2 class="section-title">📕 Formulir Buku Kas</h2>
+    <p class="section-desc">
+      Isi data pemasukan, pengeluaran, dan catatan kas kelompok.
+    </p>
 
-    <div class="tabs">
-      <button class="tab-button active" onclick="bukaTab('simpan-pinjam', this)">
-        💰 Simpan Pinjam
-      </button>
+    <iframe
+      class="form-frame"
+      src="https://forms.gle/af7zRCn6RWUnycM3A"
+      loading="lazy"
+      title="Formulir Buku Kas">
+    </iframe>
+  </section>
 
-      <button class="tab-button" onclick="bukaTab('iuran-kelompok', this)">
-        🧾 Iuran Kelompok
-      </button>
+  <section class="section">
+    <h2 class="section-title">📋 Spreadsheet Buku Kas</h2>
+    <p class="section-desc">
+      Rekap pemasukan, pengeluaran, dan saldo kas kelompok.
+    </p>
 
-      <button class="tab-button" onclick="bukaTab('rekap-kas', this)">
-        📊 Rekap Kas
-      </button>
-    </div>
+    <iframe
+      class="sheet-frame"
+      src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTpuz6K5klSYGVLWd2iEwMn8_razoahl6PvdXIuENMcUM_g1C1We9hK27IuV5w0EKuXXe9ylFJ6bsmp/pubhtml?widget=true&amp;headers=false"
+      loading="lazy"
+      title="Spreadsheet Buku Kas">
+    </iframe>
+  </section>
 
-    <!-- ================= SIMPAN PINJAM ================= -->
-    <div id="simpan-pinjam" class="tab-content active">
+</div>
 
-      <section class="section">
-        <h2 class="section-title">💰 Formulir Simpan Pinjam Kelompok</h2>
-        <p class="section-desc">
-          Isi data simpanan, pinjaman, angsuran, atau pembayaran simpan pinjam kelompok.
-        </p>
+<!-- ================= SIMPAN PINJAM ================= -->
+<div id="simpan-pinjam" class="tab-content">
 
-        <iframe
-          class="form-frame"
-          src="https://docs.google.com/forms/d/e/1FAIpQLSdLQTW68qvoFgb3TjpSdHiUQRjtiHBs-qK85Sk1t8RwQpbPHA/viewform?usp=dialog"
-          loading="lazy"
-          title="Formulir Simpan Pinjam Kelompok">
-        </iframe>
+  <section class="section">
+    <h2 class="section-title">💰 Formulir Simpan Pinjam Kelompok</h2>
+    <p class="section-desc">
+      Isi data simpanan, pinjaman, angsuran, atau pembayaran simpan pinjam kelompok.
+    </p>
 
-        <p class="note">
-          Ganti <code>GANTI_URL_FORM_SIMPAN_PINJAM</code> dengan kode embed Google Form Simpan Pinjam.
-        </p>
-      </section>
+    <iframe
+      class="form-frame"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSdLQTW68qvoFgb3TjpSdHiUQRjtiHBs-qK85Sk1t8RwQpbPHA/viewform?usp=dialog"
+      loading="lazy"
+      title="Formulir Simpan Pinjam Kelompok">
+    </iframe>
+  </section>
 
-      <section class="section">
-        <h2 class="section-title">📋 Spreadsheet Simpan Pinjam Kelompok</h2>
-        <p class="section-desc">
-          Rekap data simpan pinjam kelompok akan tampil pada tabel berikut.
-        </p>
+  <section class="section">
+    <h2 class="section-title">📋 Spreadsheet Simpan Pinjam Kelompok</h2>
+    <p class="section-desc">
+      Rekap data simpan pinjam kelompok.
+    </p>
 
-      <iframe
-  class="sheet-frame"
-  src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRqnj9z0jvbI0kyq5ADJ_QtxZbTu-2zoJBcLam9_9Kc40mcfTwvx1KNT4de0eILcW6zHGEgEkrmn7Na/pubhtml?widget=true&amp;headers=false"
-  loading="lazy"
-  title="Spreadsheet Simpan Pinjam Kelompok">
-</iframe>
-        <p class="note">
-          Ganti <code>GANTI_URL_SPREADSHEET_SIMPAN_PINJAM</code> dengan kode embed Google Spreadsheet Simpan Pinjam.
-        </p>
-      </section>
+    <iframe
+      class="sheet-frame"
+      src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRqnj9z0jvbI0kyq5ADJ_QtxZbTu-2zoJBcLam9_9Kc40mcfTwvx1KNT4de0eILcW6zHGEgEkrmn7Na/pubhtml?widget=true&amp;headers=false"
+      loading="lazy"
+      title="Spreadsheet Simpan Pinjam Kelompok">
+    </iframe>
+  </section>
 
-    </div>
+</div>
 
-    <!-- ================= IURAN KELOMPOK ================= -->
-    <div id="iuran-kelompok" class="tab-content">
+<!-- ================= IURAN KELOMPOK ================= -->
+<div id="iuran-kelompok" class="tab-content">
 
-      <section class="section">
-        <h2 class="section-title">🧾 Formulir Iuran Kelompok</h2>
-        <p class="section-desc">
-          Isi data pembayaran iuran bulanan, iuran kegiatan, atau iuran anggota kelompok.
-        </p>
+  <section class="section">
+    <h2 class="section-title">🧾 Formulir Iuran Kelompok</h2>
+    <p class="section-desc">
+      Isi data pembayaran iuran bulanan, iuran kegiatan, atau iuran anggota kelompok.
+    </p>
 
-        <iframe
-          class="form-frame"
-          src="https://docs.google.com/forms/d/e/1FAIpQLSecVHTvaSkJ0vFsselcodA4zuOMQOmBcwQSqyl_a7hfsawY6g/viewform?usp=dialog"
-          loading="lazy"
-          title="Formulir Iuran Kelompok">
-        </iframe>
+    <iframe
+      class="form-frame"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSecVHTvaSkJ0vFsselcodA4zuOMQOmBcwQSqyl_a7hfsawY6g/viewform?usp=dialog"
+      loading="lazy"
+      title="Formulir Iuran Kelompok">
+    </iframe>
+  </section>
 
-        <p class="note">
-          Ganti <code>GANTI_URL_FORM_IURAN_KELOMPOK</code> dengan kode embed Google Form Iuran Kelompok.
-        </p>
-      </section>
+  <section class="section">
+    <h2 class="section-title">📋 Spreadsheet Iuran Kelompok</h2>
+    <p class="section-desc">
+      Rekap pembayaran dan status iuran kelompok.
+    </p>
 
-      <section class="section">
-        <h2 class="section-title">📋 Spreadsheet Iuran Kelompok</h2>
-        <p class="section-desc">
-          Rekap pembayaran dan status iuran kelompok akan tampil pada tabel berikut.
-        </p>
+    <iframe
+      class="sheet-frame"
+      src="https://docs.google.com/spreadsheets/d/e/2PACX-1vS5PYRDUGNyIhrVlNSy5sXDzB74CtVAPFaYzYeyMzh9QJOFZzK5-kJinTQ2oMCtnDiuaGEbYacUpJSc/pubhtml?widget=true&amp;headers=false"
+      loading="lazy"
+      title="Spreadsheet Iuran Kelompok">
+    </iframe>
+  </section>
 
-       <iframe
-  class="sheet-frame"
-  src="https://docs.google.com/spreadsheets/d/e/2PACX-1vS5PYRDUGNyIhrVlNSy5sXDzB74CtVAPFaYzYeyMzh9QJOFZzK5-kJinTQ2oMCtnDiuaGEbYacUpJSc/pubhtml?widget=true&amp;headers=false"
-  loading="lazy"
-  title="Spreadsheet Iuran Kelompok">
-</iframe>
-
-        <p class="note">
-          Ganti <code>GANTI_URL_SPREADSHEET_IURAN_KELOMPOK</code> dengan kode embed Google Spreadsheet Iuran Kelompok.
-        </p>
-      </section>
+</div>
 
     </div>
 
