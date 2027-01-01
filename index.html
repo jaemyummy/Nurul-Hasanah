@@ -6,7 +6,7 @@
 <title>Portal Nurul Hasanah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
 
@@ -27,8 +27,8 @@
     background:linear-gradient(135deg,#fff3ee 0%,#ffe9f1 50%,#efe9ff 100%);
     background-attachment:fixed;
     color:var(--ink);
-    font-family:'Poppins', system-ui, sans-serif;
-    font-weight:300;
+    font-family:'Nunito', system-ui, sans-serif;
+    font-weight:400;
     display:flex;
     justify-content:center;
     padding:80px 24px 120px;
@@ -65,7 +65,7 @@
 
   .eyebrow {
     font-size:.72rem;
-    font-weight:500;
+    font-weight:600;
     letter-spacing:.3em;
     text-transform:uppercase;
     color:var(--rose);
@@ -76,17 +76,17 @@
   .hero { will-change:transform, opacity; }
 
   h1 {
-    font-family:'Playfair Display', Georgia, serif;
-    font-weight:700;
-    font-size:3.1rem;
+    font-family:'Fredoka', 'Nunito', sans-serif;
+    font-weight:600;
+    font-size:3.2rem;
     line-height:1.12;
-    letter-spacing:-.01em;
+    letter-spacing:.01em;
     text-shadow:0 2px 0 rgba(255,255,255,.8),
                 0 6px 16px rgba(139,108,240,.22);
     animation-delay:.15s;
   }
   h1 em {
-    font-style:italic;
+    font-style:normal;
     background:linear-gradient(90deg,var(--rose),var(--lavender));
     -webkit-background-clip:text;
     background-clip:text;
@@ -115,7 +115,6 @@
   .scroll-hint span { display:inline-block; animation:nudge 1.6s ease-in-out infinite; }
   @keyframes nudge { 50% { transform:translateY(5px); } }
 
-  /* Efek muncul saat scroll */
   .reveal {
     opacity:0;
     transform:translateY(40px) scale(.97);
@@ -134,8 +133,8 @@
     box-shadow:0 4px 16px rgba(139,108,240,.08);
   }
   .about h2 {
-    font-family:'Playfair Display', serif;
-    font-weight:700;
+    font-family:'Fredoka', 'Nunito', sans-serif;
+    font-weight:600;
     font-size:1.5rem;
     margin-bottom:10px;
   }
@@ -143,8 +142,8 @@
 
   .section-title {
     margin-top:80px;
-    font-family:'Playfair Display', serif;
-    font-weight:700;
+    font-family:'Fredoka', 'Nunito', sans-serif;
+    font-weight:600;
     font-size:1.5rem;
   }
 
@@ -193,15 +192,15 @@
   nav a .no {
     display:inline-block;
     transform-origin:left bottom;
-    font-family:'Playfair Display', serif;
-    font-style:italic;
-    font-weight:700;
+    font-family:'Fredoka', 'Nunito', sans-serif;
+    font-style:normal;
+    font-weight:600;
     font-size:1.1rem;
     color:var(--c);
     transition:transform .45s var(--ease), color .3s;
   }
   nav a .label {
-    font-weight:400;
+    font-weight:600;
     font-size:.98rem;
     line-height:1.45;
     padding-right:28px;
@@ -238,7 +237,7 @@
 
   @media (max-width:520px) {
     body { padding:56px 20px 100px; }
-    h1 { font-size:2.3rem; }
+    h1 { font-size:2.4rem; }
     nav { grid-template-columns:1fr; }
     nav a { min-height:110px; }
   }
@@ -246,73 +245,4 @@
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
     .fade, .reveal { opacity:1; transform:none; }
-    html { scroll-behavior:auto; }
-  }
-</style>
-</head>
-<body>
-
-<div id="progress"></div>
-<div class="blob b1"></div>
-<div class="blob b2"></div>
-
-<main class="wrap">
-  <div class="hero">
-    <p class="eyebrow fade">Portal Website</p>
-    <h1 class="fade">Halo, saya<br><em>Nurul Hasanah</em></h1>
-    <p class="intro fade">Selamat datang. Silakan pilih halaman atau tugas yang ingin dilihat.</p>
-    <p class="scroll-hint fade">Scroll <span>↓</span></p>
-  </div>
-
-  <section class="about reveal">
-    <h2>Tentang</h2>
-    <p>Mahasiswa Sosial Ekonomi Perikanan, Fakultas Perikanan dan Ilmu Kelautan, Universitas Lambung Mangkurat. Halaman ini berisi kumpulan biodata dan tugas saya.</p>
-  </section>
-
-  <h2 class="section-title reveal">Pilih Halaman</h2>
-
-  <nav>
-    <a class="reveal" href="biodatadiri.html"><span class="no">01</span><span class="label">Biodata Diri</span><span class="arrow">↗</span></a>
-    <a class="reveal" href="kumpulbiodata.html"><span class="no">02</span><span class="label">Form Pengisian Biodata</span><span class="arrow">↗</span></a>
-    <a class="reveal" href="surveygopay.html"><span class="no">03</span><span class="label">Survey Kepuasan Pengguna GoPay</span><span class="arrow">↗</span></a>
-    <a class="reveal" href="catatanuang.html"><span class="no">04</span><span class="label">Tugas Akhir</span><span class="arrow">↗</span></a>
-  </nav>
-
-  <footer class="reveal">© Nurul Hasanah</footer>
-</main>
-
-<script>
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('show');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold:.15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  const bar = document.getElementById('progress');
-  const hero = document.querySelector('.hero');
-  const b1 = document.querySelector('.b1');
-  const b2 = document.querySelector('.b2');
-  let ticking = false;
-
-  function onScroll() {
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-    hero.style.transform = 'translateY(' + (y * 0.15) + 'px)';
-    hero.style.opacity = Math.max(0, 1 - y / 600);
-    b1.style.transform = 'translateY(' + (y * 0.25) + 'px)';
-    b2.style.transform = 'translateY(' + (-y * 0.2) + 'px)';
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
-  }, { passive:true });
-  onScroll();
-</script>
-
-</body>
-</html>
+    html {
