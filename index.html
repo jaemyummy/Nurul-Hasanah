@@ -20,34 +20,43 @@
     --ease:cubic-bezier(.22,1,.36,1);
   }
 
+  html { scroll-behavior:smooth; }
+
   body {
     min-height:100vh;
     background:linear-gradient(135deg,#fff3ee 0%,#ffe9f1 50%,#efe9ff 100%);
+    background-attachment:fixed;
     color:var(--ink);
     font-family:'Poppins', system-ui, sans-serif;
     font-weight:300;
     display:flex;
     justify-content:center;
-    padding:80px 24px;
+    padding:80px 24px 120px;
     position:relative;
     overflow-x:hidden;
   }
 
-  body::before, body::after {
-    content:"";
+  #progress {
+    position:fixed;
+    top:0; left:0;
+    height:4px;
+    width:100%;
+    transform-origin:left;
+    transform:scaleX(0);
+    background:linear-gradient(90deg,var(--rose),var(--lavender),var(--teal));
+    z-index:10;
+  }
+
+  .blob {
     position:fixed;
     border-radius:50%;
     filter:blur(70px);
     opacity:.5;
     z-index:0;
-    animation:drift 14s ease-in-out infinite alternate;
+    will-change:transform;
   }
-  body::before { width:320px; height:320px; background:#ffb8cf; top:-80px; left:-80px; }
-  body::after { width:360px; height:360px; background:#cdbbff; bottom:-100px; right:-100px; animation-delay:-6s; }
-  @keyframes drift {
-    from { transform:translate(0,0); }
-    to { transform:translate(60px,40px); }
-  }
+  .blob.b1 { width:320px; height:320px; background:#ffb8cf; top:-80px; left:-80px; }
+  .blob.b2 { width:360px; height:360px; background:#cdbbff; bottom:-100px; right:-100px; }
 
   .wrap { position:relative; z-index:1; width:100%; max-width:640px; }
 
@@ -63,6 +72,8 @@
     margin-bottom:20px;
     animation-delay:.05s;
   }
+
+  .hero { will-change:transform, opacity; }
 
   h1 {
     font-family:'Playfair Display', Georgia, serif;
@@ -93,8 +104,52 @@
     animation-delay:.3s;
   }
 
+  .scroll-hint {
+    margin-top:36px;
+    font-size:.75rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    animation-delay:.6s;
+  }
+  .scroll-hint span { display:inline-block; animation:nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform:translateY(5px); } }
+
+  /* Efek muncul saat scroll */
+  .reveal {
+    opacity:0;
+    transform:translateY(40px) scale(.97);
+    transition:opacity .9s var(--ease), transform .9s var(--ease);
+    transition-delay:var(--d,0s);
+  }
+  .reveal.show { opacity:1; transform:none; }
+
+  .about {
+    margin-top:90px;
+    padding:28px;
+    background:rgba(255,255,255,.7);
+    backdrop-filter:blur(6px);
+    border-radius:18px;
+    border-left:4px solid var(--rose);
+    box-shadow:0 4px 16px rgba(139,108,240,.08);
+  }
+  .about h2 {
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    margin-bottom:10px;
+  }
+  .about p { color:var(--muted); line-height:1.8; font-size:.95rem; }
+
+  .section-title {
+    margin-top:80px;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.5rem;
+  }
+
   nav {
-    margin-top:44px;
+    margin-top:24px;
     display:grid;
     grid-template-columns:repeat(2,1fr);
     gap:16px;
@@ -118,15 +173,12 @@
     text-decoration:none;
     color:var(--ink);
     box-shadow:0 4px 16px rgba(139,108,240,.08);
-    transition:transform .45s var(--ease), box-shadow .45s var(--ease), color .3s, opacity .3s;
-    opacity:0;
-    transform:translateY(20px);
-    animation:rise .8s var(--ease) forwards;
+    transition:opacity .9s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease), color .3s;
   }
-  nav a:nth-child(1) { --c:var(--rose); animation-delay:.45s; }
-  nav a:nth-child(2) { --c:var(--lavender); animation-delay:.55s; }
-  nav a:nth-child(3) { --c:var(--teal); animation-delay:.65s; }
-  nav a:nth-child(4) { --c:var(--peach); animation-delay:.75s; }
+  nav a:nth-child(1) { --c:var(--rose); --d:0s; }
+  nav a:nth-child(2) { --c:var(--lavender); --d:.12s; }
+  nav a:nth-child(3) { --c:var(--teal); --d:.24s; }
+  nav a:nth-child(4) { --c:var(--peach); --d:.36s; }
 
   nav a::before {
     content:"";
@@ -163,7 +215,7 @@
     transition:transform .45s var(--ease), color .3s;
   }
 
-  nav a:hover, nav a:focus-visible {
+  nav a.show:hover, nav a.show:focus-visible {
     color:#fff;
     transform:translateY(-6px);
     box-shadow:0 18px 32px -12px var(--c);
@@ -174,19 +226,18 @@
   nav a:hover .label, nav a:focus-visible .label { transform:translateX(4px); }
   nav a:hover .arrow, nav a:focus-visible .arrow { color:#fff; transform:translate(6px,-4px); }
 
-  nav:hover a:not(:hover) { opacity:.6; }
-  nav a:active { transform:translateY(-2px) scale(.98); }
+  nav:hover a.show:not(:hover) { opacity:.6; }
+  nav a.show:active { transform:translateY(-2px) scale(.98); }
 
   footer {
-    margin-top:44px;
+    margin-top:70px;
     font-size:.8rem;
     color:var(--muted);
     letter-spacing:.05em;
-    animation-delay:.95s;
   }
 
   @media (max-width:520px) {
-    body { padding:56px 20px; }
+    body { padding:56px 20px 100px; }
     h1 { font-size:2.3rem; }
     nav { grid-template-columns:1fr; }
     nav a { min-height:110px; }
@@ -194,26 +245,74 @@
 
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
-    .fade, nav a { opacity:1; transform:none; }
+    .fade, .reveal { opacity:1; transform:none; }
+    html { scroll-behavior:auto; }
   }
 </style>
 </head>
 <body>
 
+<div id="progress"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
 <main class="wrap">
-  <p class="eyebrow fade">Portal Website</p>
-  <h1 class="fade">Halo, saya<br><em>Nurul Hasanah</em></h1>
-  <p class="intro fade">Selamat datang. Silakan pilih halaman atau tugas yang ingin dilihat.</p>
+  <div class="hero">
+    <p class="eyebrow fade">Portal Website</p>
+    <h1 class="fade">Halo, saya<br><em>Nurul Hasanah</em></h1>
+    <p class="intro fade">Selamat datang. Silakan pilih halaman atau tugas yang ingin dilihat.</p>
+    <p class="scroll-hint fade">Scroll <span>↓</span></p>
+  </div>
+
+  <section class="about reveal">
+    <h2>Tentang</h2>
+    <p>Mahasiswa Sosial Ekonomi Perikanan, Fakultas Perikanan dan Ilmu Kelautan, Universitas Lambung Mangkurat. Halaman ini berisi kumpulan biodata dan tugas saya.</p>
+  </section>
+
+  <h2 class="section-title reveal">Pilih Halaman</h2>
 
   <nav>
-    <a href="biodatadiri.html"><span class="no">01</span><span class="label">Biodata Diri</span><span class="arrow">↗</span></a>
-    <a href="kumpulbiodata.html"><span class="no">02</span><span class="label">Form Pengisian Biodata</span><span class="arrow">↗</span></a>
-    <a href="surveygopay.html"><span class="no">03</span><span class="label">Survey Kepuasan Pengguna GoPay</span><span class="arrow">↗</span></a>
-    <a href="catatanuang.html"><span class="no">04</span><span class="label">Tugas Akhir</span><span class="arrow">↗</span></a>
+    <a class="reveal" href="biodatadiri.html"><span class="no">01</span><span class="label">Biodata Diri</span><span class="arrow">↗</span></a>
+    <a class="reveal" href="kumpulbiodata.html"><span class="no">02</span><span class="label">Form Pengisian Biodata</span><span class="arrow">↗</span></a>
+    <a class="reveal" href="surveygopay.html"><span class="no">03</span><span class="label">Survey Kepuasan Pengguna GoPay</span><span class="arrow">↗</span></a>
+    <a class="reveal" href="catatanuang.html"><span class="no">04</span><span class="label">Tugas Akhir</span><span class="arrow">↗</span></a>
   </nav>
 
-  <footer class="fade">© Nurul Hasanah</footer>
+  <footer class="reveal">© Nurul Hasanah</footer>
 </main>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold:.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const bar = document.getElementById('progress');
+  const hero = document.querySelector('.hero');
+  const b1 = document.querySelector('.b1');
+  const b2 = document.querySelector('.b2');
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    hero.style.transform = 'translateY(' + (y * 0.15) + 'px)';
+    hero.style.opacity = Math.max(0, 1 - y / 600);
+    b1.style.transform = 'translateY(' + (y * 0.25) + 'px)';
+    b2.style.transform = 'translateY(' + (-y * 0.2) + 'px)';
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive:true });
+  onScroll();
+</script>
 
 </body>
 </html>
