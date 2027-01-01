@@ -4,47 +4,130 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biodata Nurul Hasanah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', system-ui, sans-serif; }
-  body { background:linear-gradient(135deg,#fff6e5,#ffe3f1,#e3f2ff); color:#333; overflow-x:hidden; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --ease:cubic-bezier(.22,1,.36,1); --rose:#ff6b9d; --violet:#7c4dff; }
 
-  header { text-align:center; padding:70px 20px 40px; position:relative; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Nunito', system-ui, sans-serif;
+    background:linear-gradient(135deg,#fff6e5,#ffe3f1,#e3f2ff);
+    background-attachment:fixed;
+    color:#3a2f3d;
+    overflow-x:hidden;
+  }
+
+  /* Layar sambutan */
+  .splash {
+    position:fixed; inset:0; z-index:100;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    background:linear-gradient(135deg,#ffe3f1,#e9e2ff);
+    animation:splashOut .7s ease 2s forwards;
+  }
+  .splash .flower { font-size:4rem; animation:spin 1.6s ease-in-out infinite; }
+  .splash .hi {
+    font-family:'Fredoka', sans-serif; font-weight:600; font-size:1.8rem; color:var(--rose);
+    animation:pulse 1.2s ease-in-out infinite;
+  }
+  .splash .bar { width:140px; height:6px; border-radius:99px; background:#fff; overflow:hidden; }
+  .splash .bar i {
+    display:block; height:100%; width:100%; border-radius:99px;
+    background:linear-gradient(90deg,var(--rose),var(--violet));
+    transform-origin:left; animation:load 2s ease forwards;
+  }
+  @keyframes spin { 0%,100%{transform:rotate(-12deg) scale(1)} 50%{transform:rotate(12deg) scale(1.2)} }
+  @keyframes pulse { 50%{transform:scale(1.06)} }
+  @keyframes load { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+  @keyframes splashOut { to { opacity:0; visibility:hidden; transform:scale(1.05); } }
 
   .bubble { position:fixed; border-radius:50%; opacity:.35; animation:float 8s ease-in-out infinite; z-index:0; }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-25px)} }
 
-  .avatar { width:150px; height:150px; border-radius:50%; object-fit:cover; border:6px solid #fff;
-            box-shadow:0 10px 25px rgba(0,0,0,.15); animation:pop 1s ease; }
-  @keyframes pop { from{transform:scale(.5);opacity:0} to{transform:scale(1);opacity:1} }
+  .in { opacity:0; transform:translateY(24px); animation:rise .9s var(--ease) forwards; }
+  @keyframes rise { to { opacity:1; transform:none; } }
 
-  h1 { margin-top:18px; font-size:2.2rem; color:#ff6b9d; }
-  .tagline { color:#7a6a8a; margin-top:8px; }
+  header { text-align:center; padding:70px 20px 30px; position:relative; z-index:1; }
+  .avatar {
+    width:150px; height:150px; border-radius:50%; object-fit:cover; border:6px solid #fff;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    opacity:0; animation:pop .9s cubic-bezier(.34,1.56,.64,1) 2.1s forwards;
+  }
+  @keyframes pop { from{transform:scale(.4) rotate(-15deg);opacity:0} to{transform:none;opacity:1} }
 
-  nav { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:25px 0; position:relative; z-index:2; }
-  nav a { text-decoration:none; background:#fff; padding:10px 20px; border-radius:999px; color:#ff6b9d;
-          font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,.08); transition:.25s; }
-  nav a:hover { background:#ff6b9d; color:#fff; transform:translateY(-3px); }
+  h1 {
+    margin-top:18px; font-family:'Fredoka', sans-serif; font-weight:600; font-size:2.4rem; color:var(--rose);
+    text-shadow:0 2px 0 #fff, 0 6px 14px rgba(124,77,255,.18);
+    animation-delay:2.3s;
+  }
+  .emoji { display:inline-block; animation:bounce 1.5s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .tagline { color:#7a6a8a; margin-top:8px; font-weight:600; animation-delay:2.45s; }
 
-  section { max-width:900px; margin:40px auto; padding:30px; background:#ffffffcc; backdrop-filter:blur(8px);
-            border-radius:24px; box-shadow:0 8px 30px rgba(0,0,0,.08); position:relative; z-index:1;
-            opacity:0; transform:translateY(30px); transition:.7s; }
-  section.show { opacity:1; transform:translateY(0); }
+  nav { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:20px; position:relative; z-index:2; }
+  nav a {
+    text-decoration:none; background:#fff; padding:9px 18px; border-radius:999px; color:var(--rose);
+    font-family:'Fredoka', sans-serif; font-weight:500;
+    box-shadow:0 4px 12px rgba(0,0,0,.08); transition:.25s;
+  }
+  nav a:nth-child(1){animation-delay:2.6s} nav a:nth-child(2){animation-delay:2.68s}
+  nav a:nth-child(3){animation-delay:2.76s} nav a:nth-child(4){animation-delay:2.84s}
+  nav a:nth-child(5){animation-delay:2.92s} nav a:nth-child(6){animation-delay:3s}
+  nav a:hover { background:var(--rose); color:#fff; transform:translateY(-4px) rotate(-2deg); }
 
-  h2 { color:#7c4dff; margin-bottom:15px; }
+  section {
+    max-width:900px; margin:40px auto; padding:30px; background:#ffffffcc; backdrop-filter:blur(8px);
+    border-radius:24px; box-shadow:0 8px 30px rgba(0,0,0,.08); position:relative; z-index:1;
+  }
+  h2 { font-family:'Fredoka', sans-serif; font-weight:600; color:var(--violet); margin-bottom:15px; }
   .bio p { margin:8px 0; line-height:1.7; }
+  .bio b { font-family:'Fredoka', sans-serif; font-weight:500; color:var(--rose); }
+
+  .photo-item { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:center; }
+  .photo-item:nth-of-type(even) .photo-img { order:2; }
+  .photo-img { border-radius:22px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.1); border:5px solid #fff; transition:.4s var(--ease); }
+  .photo-img:hover { transform:rotate(-2deg) scale(1.03); }
+  .photo-img img { width:100%; height:300px; object-fit:cover; display:block; background:#eee; }
+  .photo-text h3 { font-family:'Fredoka', sans-serif; font-weight:600; color:var(--rose); margin-bottom:8px; }
+  .photo-text p { line-height:1.7; color:#555; }
 
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
   .card { background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.1); transition:.3s; }
   .card:hover { transform:translateY(-8px) scale(1.02); }
-  .card img, .card video { width:100%; display:block; height:220px; object-fit:cover; background:#eee; }
-  .card p { padding:12px; text-align:center; font-weight:600; color:#555; }
+  .card video { width:100%; display:block; height:220px; object-fit:cover; background:#eee; }
+  .card p { padding:12px; text-align:center; font-family:'Fredoka', sans-serif; font-weight:500; color:#555; }
 
-  footer { text-align:center; padding:30px; color:#8a7a9a; position:relative; z-index:1; }
-  .emoji { display:inline-block; animation:bounce 1.5s infinite; }
-  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  footer { text-align:center; padding:30px; color:#8a7a9a; font-weight:600; position:relative; z-index:1; }
+
+  /* Muncul saat scroll (CSS saja) */
+  @supports (animation-timeline: view()) {
+    @keyframes reveal { from { opacity:0; transform:translateY(40px) scale(.97); } }
+    section { animation:reveal linear backwards; animation-timeline:view(); animation-range:entry 0% entry 50%; }
+  }
+
+  @media (max-width:640px) {
+    h1 { font-size:1.9rem; }
+    .photo-item { grid-template-columns:1fr; }
+    .photo-item:nth-of-type(even) .photo-img { order:0; }
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .in, .avatar { opacity:1; transform:none; }
+    .splash { display:none; }
+    html { scroll-behavior:auto; }
+  }
 </style>
 </head>
 <body>
+
+<div class="splash">
+  <div class="flower">🌸</div>
+  <div class="hi">Halo! Selamat datang...</div>
+  <div class="bar"><i></i></div>
+</div>
 
 <div class="bubble" style="width:80px;height:80px;background:#ffd6e8;top:10%;left:5%"></div>
 <div class="bubble" style="width:50px;height:50px;background:#d6eaff;top:30%;right:8%;animation-delay:1s"></div>
@@ -52,14 +135,17 @@
 
 <header>
   <img class="avatar" src="pp github.jpg" alt="Foto Profil">
-  <h1>Halo, Saya Nurul Hasanah <span class="emoji">🌸</span></h1>
-  <p class="tagline">Selamat datang di website biodata saya — simple, ceria, dan penuh warna!</p>
+  <h1 class="in">Halo, Saya Nurul Hasanah <span class="emoji">🌸</span></h1>
+  <p class="tagline in">Selamat datang di website biodata saya — simple, ceria, dan penuh warna!</p>
 </header>
 
 <nav>
-  <a href="#biodata">Biodata</a>
-  <a href="#foto">Foto</a>
-  <a href="#video">Video</a>
+  <a class="in" href="#biodata">Biodata</a>
+  <a class="in" href="#foto-pribadi">Foto Pribadi</a>
+  <a class="in" href="#foto-uyuy">Uyuy</a>
+  <a class="in" href="#foto-hobi">Hobi</a>
+  <a class="in" href="#foto-rumah">Sekitar Rumah</a>
+  <a class="in" href="#video">Video</a>
 </nav>
 
 <section id="biodata" class="bio">
@@ -71,28 +157,54 @@
   <p><b>Kontak:</b> nurulhasanah5456@gmail.com</p>
 </section>
 
-<section id="foto">
-  <h2>📸 Foto Saya</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="DSCF4171.JPG" alt="Foto 1">
-      <p>Foto 1</p>
+<section id="foto-pribadi">
+  <h2>📸 Foto 1 · Foto Pribadi</h2>
+  <div class="photo-item">
+    <div class="photo-img"><img src="DSCF4171.JPG" alt="Foto pribadi Nurul Hasanah"></div>
+    <div class="photo-text">
+      <h3>Ini Saya</h3>
+      <p>Foto pribadi saya, Nurul Hasanah, mahasiswa Sosial Ekonomi Perikanan di Universitas Lambung Mangkurat.</p>
     </div>
-    <div class="card">
-      <img src="photo uyuy 2.jpeg" alt="Foto 2">
-      <p>Foto 2</p>
+  </div>
+</section>
+
+<section id="foto-uyuy">
+  <h2>💕 Foto 2 · Bersama Uyuy</h2>
+  <div class="photo-item">
+    <div class="photo-img"><img src="photo uyuy 2.jpeg" alt="Foto bersama Uyuy"></div>
+    <div class="photo-text">
+      <h3>Uyuy</h3>
+      <p>Salah satu momen favorit saya bersama Uyuy.</p>
     </div>
-    <div class="card">
-      <img src="photo buku.jpg" alt="Foto 3">
-      <p>Foto 3</p>
+  </div>
+</section>
+
+<section id="foto-hobi">
+  <h2>📚 Foto 3 · Hobi Saya</h2>
+  <div class="photo-item">
+    <div class="photo-img"><img src="photo buku.jpg" alt="Hobi membaca buku"></div>
+    <div class="photo-text">
+      <h3>Membaca</h3>
+      <p>Membaca adalah hobi saya. Buku membuat saya belajar hal baru dan menemukan banyak cerita.</p>
     </div>
-    <div class="card">
-      <img src="photo sekitar rumah.jpg" alt="Foto 4">
-      <p>Foto 4</p>
+  </div>
+</section>
+
+<section id="foto-rumah">
+  <h2>🏡 Foto 4 &amp; 5 · Sekitar Rumah</h2>
+  <div class="photo-item">
+    <div class="photo-img"><img src="photo sekitar rumah.jpg" alt="Suasana sekitar rumah"></div>
+    <div class="photo-text">
+      <h3>Suasana Rumah</h3>
+      <p>Suasana di sekitar rumah saya di Mandiangin Timur.</p>
     </div>
-    <div class="card">
-      <img src="photo sekitar rumah 2.jpg" alt="Foto 5">
-      <p>Foto 5</p>
+  </div>
+  <br>
+  <div class="photo-item">
+    <div class="photo-img"><img src="photo sekitar rumah 2.jpg" alt="Suasana sekitar rumah 2"></div>
+    <div class="photo-text">
+      <h3>Sudut Lainnya</h3>
+      <p>Sudut lain di sekitar rumah yang saya suka.</p>
     </div>
   </div>
 </section>
@@ -108,24 +220,6 @@
 </section>
 
 <footer>Dibuat dengan <span class="emoji">💖</span> oleh Nurul Hasanah</footer>
-
-<script>
-  const sections = document.querySelectorAll('section');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('show');
-    });
-  }, { threshold: 0.15 });
-
-  sections.forEach(section => observer.observe(section));
-
-  document.querySelectorAll('nav a').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior:'smooth' });
-    });
-  });
-</script>
 
 </body>
 </html>
